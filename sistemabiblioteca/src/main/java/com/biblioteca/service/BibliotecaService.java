@@ -28,14 +28,18 @@ public class BibliotecaService {
 
     /**
      * Agrega un nuevo libro al sistema.
-     * 
+     * HU-04: el título y el autor son obligatorios.
+     *
      * @param titulo Título del libro
      * @param autor Autor del libro
      * @return Libro agregado
+     * @throws BibliotecaException.DatoInvalidoException si el título o el autor están vacíos
      */
     public Libro agregarLibro(String titulo, String autor) {
+        String tituloLimpio = validarObligatorio(titulo, "El título del libro es obligatorio.");
+        String autorLimpio = validarObligatorio(autor, "El autor del libro es obligatorio.");
         String id = UUID.randomUUID().toString();
-        Libro libro = new Libro(id, titulo, autor);
+        Libro libro = new Libro(id, tituloLimpio, autorLimpio);
         return libroRepository.guardarLibro(libro);
     }
 
@@ -53,13 +57,16 @@ public class BibliotecaService {
 
     /**
      * Registra un nuevo usuario en el sistema.
-     * 
+     * HU-04: el nombre es obligatorio.
+     *
      * @param nombre Nombre del usuario
      * @return Usuario registrado
+     * @throws BibliotecaException.DatoInvalidoException si el nombre está vacío
      */
     public Usuario registrarUsuario(String nombre) {
+        String nombreLimpio = validarObligatorio(nombre, "El nombre del usuario es obligatorio.");
         String id = UUID.randomUUID().toString();
-        Usuario usuario = new Usuario(id, nombre);
+        Usuario usuario = new Usuario(id, nombreLimpio);
         return usuarioRepository.guardarUsuario(usuario);
     }
 
@@ -165,4 +172,11 @@ public class BibliotecaService {
                 .collect(Collectors.toList());
     }
 
+    // HU-04: valida que un dato obligatorio no esté vacío y lo devuelve sin espacios sobrantes
+    private String validarObligatorio(String valor, String mensaje) {
+        if (valor == null || valor.trim().isEmpty()) {
+            throw new BibliotecaException.DatoInvalidoException(mensaje);
+        }
+        return valor.trim();
+    }
 }
