@@ -12,4 +12,7 @@ public interface PrestamoRepository {
 
     // HU-01
     Optional<Prestamo> buscarPrestamoActivoPorLibro(String idLibro);
+
+    // HU-05
+    List<Prestamo> listarTodos();
 }

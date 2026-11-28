@@ -1,4 +1,5 @@
 package com.biblioteca.repository.impl;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,5 +38,11 @@ public class PrestamoRepositoryImpl implements PrestamoRepository {
         return prestamos.values().stream()
                 .filter(prestamo -> prestamo.getIdLibro().equals(idLibro) && prestamo.isActivo())
                 .findFirst();
+    }
+
+    // HU-05
+    @Override
+    public List<Prestamo> listarTodos() {
+        return new ArrayList<>(prestamos.values());
     }
 }

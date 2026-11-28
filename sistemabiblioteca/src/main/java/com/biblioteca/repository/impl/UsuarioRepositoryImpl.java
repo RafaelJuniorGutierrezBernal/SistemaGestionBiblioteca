@@ -1,6 +1,8 @@
 package com.biblioteca.repository.impl;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -19,5 +21,11 @@ public class UsuarioRepositoryImpl implements UsuarioRepository {
     @Override
     public Optional<Usuario> buscarPorId(String id) {
         return Optional.ofNullable(usuarios.get(id));
+    }
+
+    // HU-05
+    @Override
+    public List<Usuario> listarTodos() {
+        return new ArrayList<>(usuarios.values());
     }
 }
