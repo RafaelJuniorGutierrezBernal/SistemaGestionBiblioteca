@@ -321,4 +321,30 @@ class BibliotecaServiceTest {
             bibliotecaService.buscarLibros("   ");
         });
     }
+
+    // ---------- HU-04: Validar datos obligatorios ----------
+
+    @Test
+    void agregarLibro_TituloVacio_DebeLanzarExcepcionYNoGuardar() {
+        assertThrows(BibliotecaException.DatoInvalidoException.class, () -> {
+            bibliotecaService.agregarLibro("  ", "Autor");
+        });
+        verify(libroRepository, never()).guardarLibro(any(Libro.class));
+    }
+
+    @Test
+    void agregarLibro_AutorNulo_DebeLanzarExcepcionYNoGuardar() {
+        assertThrows(BibliotecaException.DatoInvalidoException.class, () -> {
+            bibliotecaService.agregarLibro("Título", null);
+        });
+        verify(libroRepository, never()).guardarLibro(any(Libro.class));
+    }
+
+    @Test
+    void registrarUsuario_NombreVacio_DebeLanzarExcepcionYNoGuardar() {
+        assertThrows(BibliotecaException.DatoInvalidoException.class, () -> {
+            bibliotecaService.registrarUsuario("");
+        });
+        verify(usuarioRepository, never()).guardarUsuario(any(Usuario.class));
+    }
 }
