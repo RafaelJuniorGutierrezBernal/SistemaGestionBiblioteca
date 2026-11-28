@@ -39,7 +39,7 @@ public class Main {
             // HU-01: Mostrar la nueva opción en el menú principal
             System.out.println("6. Devolver un libro");
             System.out.println("7. Listar catálogo de libros");
-
+            System.out.println("8. Buscar libros por título o autor");
             System.out.println("0. Salir");
             System.out.print("Seleccione una opción: ");
 
@@ -69,6 +69,10 @@ public class Main {
                         case 7:
                         listarLibros();
                         break;
+                        case 8:
+                        buscarLibro();
+                        break;
+
 
                     case 0:
                         salir = true;
@@ -201,7 +205,6 @@ public class Main {
             System.out.println("Error al consultar préstamos: " + e.getMessage());
         }
     }
-}
  // HU-02
     private static void listarLibros() {
         System.out.println("\n-- CATÁLOGO DE LIBROS --");
@@ -220,4 +223,20 @@ public class Main {
                     + " | ID: " + libro.getId());
         }
         System.out.println("Total: " + libros.size() + " libro(s)");
+
     }
+    // HU-03
+    private static void buscarLibrosPorTexto() {
+        System.out.println("\\n-- BUSCAR LIBROS POR TÍTULO O AUTOR --");
+        System.out.print("Ingrese el texto a buscar: ");
+        String texto = scanner.nextLine();
+
+        try {
+            mostrarLibros(bibliotecaService.buscarLibros(texto), "No se encontraron libros que coincidan con: " + texto);
+        } catch (Exception e) {
+            System.out.println("Error al buscar libros: " + e.getMessage());
+        }
+    }
+
+    }
+    

@@ -148,5 +148,21 @@ public class BibliotecaService {
                 .sorted(Comparator.comparing(Libro::getTitulo, String.CASE_INSENSITIVE_ORDER))
                 .collect(Collectors.toList());
     }
+//* HU-03: busca libros cuyo título o autor contenga el texto indicado,
+     //* sin distinguir mayúsculas de minúsculas.
+      //*@param texto Texto a buscar
+     //*@return Libros que coinciden
+      //*@throws BibliotecaException.DatoInvalidoException si el texto está vacío
+    
+    public List<Libro> buscarLibros(String texto) {
+        if (texto == null || texto.trim().isEmpty()) {
+            throw new BibliotecaException.DatoInvalidoException("Debe ingresar un texto para buscar.");
+        }
+        String criterio = texto.trim().toLowerCase();
+        return listarLibros().stream()
+                .filter(libro -> libro.getTitulo().toLowerCase().contains(criterio)
+                        || libro.getAutor().toLowerCase().contains(criterio))
+                .collect(Collectors.toList());
+    }
 
 }

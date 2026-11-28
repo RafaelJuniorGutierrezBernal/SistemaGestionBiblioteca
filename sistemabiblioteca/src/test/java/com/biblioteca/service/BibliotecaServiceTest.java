@@ -288,4 +288,37 @@ class BibliotecaServiceTest {
         assertTrue(bibliotecaService.listarLibros().isEmpty());
     }
 
+
+  // ---------- HU-03: Buscar por título o autor ----------
+
+    @Test
+    void buscarLibros_PorAutorSinDistinguirMayusculas_DebeRetornarCoincidencias() {
+        Libro libro1 = new Libro("1", "Cien años de soledad", "Gabriel García Márquez");
+        Libro libro2 = new Libro("2", "El Principito", "Antoine de Saint-Exupéry");
+        when(libroRepository.listarTodos()).thenReturn(Arrays.asList(libro1, libro2));
+
+        List<Libro> resultado = bibliotecaService.buscarLibros("GARCÍA");
+
+        assertEquals(1, resultado.size());
+        assertEquals("1", resultado.get(0).getId());
+    }
+
+    @Test
+    void buscarLibros_PorTitulo_DebeRetornarCoincidencias() {
+        Libro libro1 = new Libro("1", "Cien años de soledad", "Gabriel García Márquez");
+        Libro libro2 = new Libro("2", "El Principito", "Antoine de Saint-Exupéry");
+        when(libroRepository.listarTodos()).thenReturn(Arrays.asList(libro1, libro2));
+
+        List<Libro> resultado = bibliotecaService.buscarLibros("princip");
+
+        assertEquals(1, resultado.size());
+        assertEquals("2", resultado.get(0).getId());
+    }
+
+    @Test
+    void buscarLibros_TextoVacio_DebeLanzarExcepcion() {
+        assertThrows(BibliotecaException.DatoInvalidoException.class, () -> {
+            bibliotecaService.buscarLibros("   ");
+        });
+    }
 }
