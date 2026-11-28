@@ -3,6 +3,7 @@ package com.biblioteca.service;
 import com.biblioteca.exceptions.BibliotecaException;
 import com.biblioteca.model.Libro;
 import com.biblioteca.model.Prestamo;
+import com.biblioteca.model.ReporteBiblioteca;
 import com.biblioteca.model.Usuario;
 import com.biblioteca.repository.LibroRepository;
 import com.biblioteca.repository.PrestamoRepository;
@@ -170,6 +171,19 @@ public class BibliotecaService {
                 .filter(libro -> libro.getTitulo().toLowerCase().contains(criterio)
                         || libro.getAutor().toLowerCase().contains(criterio))
                 .collect(Collectors.toList());
+    }
+
+    /**
+     * HU-05: genera un reporte con el estado general de la biblioteca.
+     *
+     * @return Reporte con totales de libros, usuarios y préstamos
+     */
+    public ReporteBiblioteca generarReporte() {
+        List<Libro> libros = libroRepository.listarTodos();
+        int prestados = (int) libros.stream().filter(Libro::isPrestado).count();
+        int usuarios = usuarioRepository.listarTodos().size();
+        int prestamosActivos = (int) prestamoRepository.listarTodos().stream().filter(Prestamo::isActivo).count();
+        return new ReporteBiblioteca(libros.size(), prestados, usuarios, prestamosActivos);
     }
 
     // HU-04: valida que un dato obligatorio no esté vacío y lo devuelve sin espacios sobrantes
