@@ -25,4 +25,11 @@ public class BibliotecaException {
             super(mensaje);
         }
     }
+    // HU-03 y HU-04: datos obligatorios vacíos o inválidos
+    public static class DatoInvalidoException extends IllegalArgumentException {
+        public DatoInvalidoException(String mensaje) {
+            super(mensaje);
+        }
+    }
+
 }
