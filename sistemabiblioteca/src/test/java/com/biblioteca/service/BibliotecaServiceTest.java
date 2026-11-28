@@ -1,6 +1,8 @@
 package com.biblioteca.service;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
 import java.time.LocalDate;
@@ -264,4 +266,26 @@ class BibliotecaServiceTest {
             bibliotecaService.devolverLibro("999");
         });
     }
+    // ---------- HU-02: Listar catálogo ----------
+
+    @Test
+    void listarLibros_DebeRetornarLibrosOrdenadosPorTitulo() {
+        Libro libroB = new Libro("1", "María", "Jorge Isaacs");
+        Libro libroA = new Libro("2", "cien años de soledad", "Gabriel García Márquez");
+        when(libroRepository.listarTodos()).thenReturn(Arrays.asList(libroB, libroA));
+
+        List<Libro> resultado = bibliotecaService.listarLibros();
+
+        assertEquals(2, resultado.size());
+        assertEquals("2", resultado.get(0).getId());
+        assertEquals("1", resultado.get(1).getId());
+    }
+
+    @Test
+    void listarLibros_SinLibros_DebeRetornarListaVacia() {
+        when(libroRepository.listarTodos()).thenReturn(Arrays.asList());
+
+        assertTrue(bibliotecaService.listarLibros().isEmpty());
+    }
+
 }

@@ -38,6 +38,8 @@ public class Main {
             System.out.println("5. Consultar préstamos por usuario");
             // HU-01: Mostrar la nueva opción en el menú principal
             System.out.println("6. Devolver un libro");
+            System.out.println("7. Listar catálogo de libros");
+
             System.out.println("0. Salir");
             System.out.print("Seleccione una opción: ");
 
@@ -64,6 +66,10 @@ public class Main {
                     case 6:
                         devolverLibro();
                         break;
+                        case 7:
+                        listarLibros();
+                        break;
+
                     case 0:
                         salir = true;
                         System.out.println("¡Gracias por usar el Sistema de Gestión de Biblioteca!");
@@ -196,3 +202,22 @@ public class Main {
         }
     }
 }
+ // HU-02
+    private static void listarLibros() {
+        System.out.println("\n-- CATÁLOGO DE LIBROS --");
+        mostrarLibros(bibliotecaService.listarLibros(), "No hay libros registrados en el catálogo.");
+    }
+
+    // HU-02 y HU-03: imprime una lista de libros con su estado
+    private static void mostrarLibros(List<Libro> libros, String mensajeVacio) {
+        if (libros.isEmpty()) {
+            System.out.println(mensajeVacio);
+            return;
+        }
+        for (Libro libro : libros) {
+            System.out.println("- " + libro.getTitulo() + " | " + libro.getAutor()
+                    + " | " + (libro.isPrestado() ? "Prestado" : "Disponible")
+                    + " | ID: " + libro.getId());
+        }
+        System.out.println("Total: " + libros.size() + " libro(s)");
+    }
