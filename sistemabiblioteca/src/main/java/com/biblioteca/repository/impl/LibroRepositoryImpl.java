@@ -1,6 +1,8 @@
 package com.biblioteca.repository.impl;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -25,4 +27,10 @@ public class LibroRepositoryImpl implements LibroRepository {
     public void actualizarLibro(Libro libro) {
         libros.put(libro.getId(), libro);
     }
+    // HU-02
+    @Override
+    public List<Libro> listarTodos() {
+        return new ArrayList<>(libros.values());
+    }
+
 }
