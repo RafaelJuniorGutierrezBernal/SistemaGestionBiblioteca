@@ -18,6 +18,7 @@ import org.mockito.MockitoAnnotations;
 
 import com.biblioteca.model.Libro;
 import com.biblioteca.model.Prestamo;
+import com.biblioteca.model.ReporteBiblioteca;
 import com.biblioteca.model.Usuario;
 import com.biblioteca.repository.LibroRepository;
 import com.biblioteca.repository.PrestamoRepository;
@@ -346,5 +347,30 @@ class BibliotecaServiceTest {
             bibliotecaService.registrarUsuario("");
         });
         verify(usuarioRepository, never()).guardarUsuario(any(Usuario.class));
+    }
+
+    // ---------- HU-05: Reporte de la biblioteca ----------
+
+    @Test
+    void generarReporte_DebeCalcularTotales() {
+        Libro libro1 = new Libro("1", "Libro 1", "Autor 1");
+        Libro libro2 = new Libro("2", "Libro 2", "Autor 2");
+        Libro libro3 = new Libro("3", "Libro 3", "Autor 3");
+        libro1.setPrestado(true);
+        Prestamo activo = new Prestamo("1", "1", "1", LocalDate.now());
+        Prestamo devuelto = new Prestamo("2", "2", "1", LocalDate.now().minusDays(5));
+        devuelto.setFechaDevolucion(LocalDate.now());
+
+        when(libroRepository.listarTodos()).thenReturn(Arrays.asList(libro1, libro2, libro3));
+        when(usuarioRepository.listarTodos()).thenReturn(Arrays.asList(new Usuario("1", "Ana"), new Usuario("2", "Luis")));
+        when(prestamoRepository.listarTodos()).thenReturn(Arrays.asList(activo, devuelto));
+
+        ReporteBiblioteca reporte = bibliotecaService.generarReporte();
+
+        assertEquals(3, reporte.getTotalLibros());
+        assertEquals(1, reporte.getLibrosPrestados());
+        assertEquals(2, reporte.getLibrosDisponibles());
+        assertEquals(2, reporte.getTotalUsuarios());
+        assertEquals(1, reporte.getPrestamosActivos());
     }
 }
