@@ -9,8 +9,10 @@ import com.biblioteca.repository.PrestamoRepository;
 import com.biblioteca.repository.UsuarioRepository;
 
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class BibliotecaService {
     private final LibroRepository libroRepository;
@@ -136,4 +138,15 @@ public class BibliotecaService {
         libroRepository.actualizarLibro(libro);
         return prestamo;
     }
+    /**
+     * HU-02: lista todos los libros del catálogo ordenados por título.
+     *
+     * @return Lista de libros (vacía si no hay libros)
+     */
+    public List<Libro> listarLibros() {
+        return libroRepository.listarTodos().stream()
+                .sorted(Comparator.comparing(Libro::getTitulo, String.CASE_INSENSITIVE_ORDER))
+                .collect(Collectors.toList());
+    }
+
 }
