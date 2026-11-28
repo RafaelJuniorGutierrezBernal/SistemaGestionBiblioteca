@@ -91,18 +91,13 @@ public class Main {
         scanner.close();
     }
 
+    // HU-04: la validación de datos obligatorios se hace en el servicio
     private static void agregarLibro() {
         System.out.println("\n-- AGREGAR LIBRO --");
         System.out.print("Ingrese el título del libro: ");
         String titulo = scanner.nextLine();
-        if (titulo == null || titulo.isEmpty()) {
-            System.out.println("El título del libro es obligatorio.");
-        }
         System.out.print("Ingrese el autor del libro: ");
         String autor = scanner.nextLine();
-        if (autor == null || autor.isEmpty()) {
-            System.out.println("El título del libro es obligatorio.");
-        }
 
         try {
             Libro libro = bibliotecaService.agregarLibro(titulo, autor);
@@ -118,14 +113,8 @@ public class Main {
         System.out.print("Ingrese el ID del libro: ");
         String idLibro = scanner.nextLine();
 
-        if (idLibro == null || idLibro.isEmpty()) {
-            System.out.println("El ID del libro no puede ser nulo.");
-
-        }
-
         try {
             Libro libro = bibliotecaService.buscarLibroPorId(idLibro);
-            System.out.println("Libro encontrado: " + libro);
             System.out.println("Libro encontrado: " + libro);
             System.out.println("Estado: " + (libro.isPrestado() ? "Prestado" : "Disponible"));
         } catch (Exception e) {
