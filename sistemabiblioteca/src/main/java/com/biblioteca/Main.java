@@ -40,6 +40,7 @@ public class Main {
             System.out.println("6. Devolver un libro");
             System.out.println("7. Listar catálogo de libros");
             System.out.println("8. Buscar libros por título o autor");
+            System.out.println("9. Ver reporte de la biblioteca");
             System.out.println("0. Salir");
             System.out.print("Seleccione una opción: ");
 
@@ -72,7 +73,9 @@ public class Main {
                         case 8:
                         buscarLibro();
                         break;
-
+                    case 9:
+                        verReporte();
+                        break;
 
                     case 0:
                         salir = true;
@@ -225,6 +228,12 @@ public class Main {
         } catch (Exception e) {
             System.out.println("Error al buscar libros: " + e.getMessage());
         }
+    }
+
+    // HU-05
+    private static void verReporte() {
+        System.out.println("\n-- REPORTE DE LA BIBLIOTECA --");
+        System.out.println(bibliotecaService.generarReporte());
     }
 
     }
