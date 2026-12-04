@@ -1,104 +1,87 @@
 # Sistema de Gestión de Biblioteca
 
-Un sistema completo para la administración de bibliotecas desarrollado en Java, 
-que permite gestionar libros, usuarios, préstamos y devoluciones de manera eficiente.
+Aplicación de consola en Java para administrar el catálogo de libros, los usuarios y los préstamos de una biblioteca.
 
-## 📋 Descripción
+> **Versión 2.0 — Reingeniería.** El sistema se reestructuró en capas (presentación, servicios, dominio y repositorios), se corrigieron defectos y se ampliaron las pruebas. Ver [Historial de la reingeniería](#-historial-de-la-reingeniería).
 
-Este sistema ha sido diseñado para facilitar la gestión integral de una biblioteca, 
-permitiendo llevar un control detallado del inventario de libros, registro de usuarios, 
-y seguimiento de préstamos y devoluciones. Implementa conceptos avanzados de programación orientada a objetos (POO) como herencia,
-polimorfismo y encapsulamiento.
+## 🚀 Funcionalidades
 
-## 🚀 Características
+| Opción | Funcionalidad | Historia de usuario |
+|---|---|---|
+| 1 | Agregar un libro | HU-04 (validación) |
+| 2 | Buscar un libro por ID | — |
+| 3 | Registrar un usuario | HU-04 (validación) |
+| 4 | Prestar un libro | — |
+| 5 | Consultar préstamos por usuario | — |
+| 6 | Devolver un libro | HU-01 |
+| 7 | Listar catálogo ordenado por título | HU-02 |
+| 8 | Buscar libros por título o autor | HU-03 |
+| 9 | Ver reporte de la biblioteca | HU-05 |
 
-- **Gestión de libros**: Catalogación, búsqueda, y mantenimiento del inventario de libros
-- **Gestión de usuarios**: Registro y administración de usuarios de la biblioteca
-- **Sistema de préstamos**: Control de préstamos con fechas de entrega y devolución
-- **Seguimiento de disponibilidad**: Verificación de la disponibilidad de ejemplares
-- **Notificaciones**: Sistema de alertas para préstamos próximos a vencerse
-- **Informes y estadísticas**: Generación de reportes sobre el estado de la biblioteca
+Los IDs se generan de forma legible: `L-001` (libros), `U-001` (usuarios), `P-001` (préstamos).
 
-## 🔧 Requisitos previos
+## 🔧 Requisitos
 
-- Java JDK 8 o superior
-- IDE Java (Eclipse, IntelliJ IDEA, NetBeans)
-- Conocimientos básicos de Java y programación orientada a objetos
+- Java JDK 17 o superior
+- Apache Maven 3.8 o superior
 
-## ⚙️ Instalación
+## ⚙️ Compilar, probar y ejecutar
 
-1. Clona el repositorio:
-   ```bash
-   git clone https://github.com/RafaelJuniorGutierrezBernal/SistemaGestionBiblioteca.git
-   ```
+```bash
+git clone https://github.com/RafaelJuniorGutierrezBernal/SistemaGestionBiblioteca.git
+cd SistemaGestionBiblioteca/sistemabiblioteca
 
-2. Importa el proyecto en tu IDE preferido:
-   - En Eclipse: File > Import > Existing Projects into Workspace
-   - En IntelliJ IDEA: File > Open
-   - En NetBeans: File > Open Project
-
-3. Compila el proyecto para verificar que no haya errores.
-
-## 📖 Uso
-
-1. Ejecuta la clase principal `Main.java` para iniciar la aplicación
-2. Utiliza el menú principal para navegar entre las diferentes funcionalidades:
-   - Gestión de Libros
-   - Gestión de Usuarios
-   - Registro de Préstamos
-   - Devoluciones
-   - Reportes
-
-## 📦 Estructura del proyecto
-
-```
-SistemaGestionBiblioteca/
-├── src/
-│   ├── modelo/
-│   │   ├── Libro.java
-│   │   ├── Usuario.java
-│   │   ├── Prestamo.java
-│   │   └── ...
-│   ├── controlador/
-│   │   ├── GestorLibros.java
-│   │   ├── GestorUsuarios.java
-│   │   ├── GestorPrestamos.java
-│   │   └── ...
-│   ├── vista/
-│   │   ├── MenuPrincipal.java
-│   │   ├── VistaLibros.java
-│   │   └── ...
-│   └── Main.java
-└── README.md
+mvn test                                   # ejecuta las 31 pruebas unitarias
+mvn package                                # genera target/sistemabiblioteca-2.0.0.jar
+java -jar target/sistemabiblioteca-2.0.0.jar
 ```
 
-## 🛠️ Tecnologías utilizadas
+## 📦 Arquitectura
 
-- Java - Lenguaje de programación principal
-- Programación Orientada a Objetos - Paradigma de diseño
+```
+sistemabiblioteca/src/main/java/com/biblioteca/
+├── Main.java                 # Punto de entrada: crea y conecta los objetos
+├── ui/                       # Capa de presentación (consola)
+│   ├── MenuPrincipal.java    # Ciclo del menú y manejo central de errores
+│   ├── OpcionMenu.java       # Opciones del menú (número + texto)
+│   ├── Consola.java          # Entrada/salida inyectable (permite probar el menú)
+│   └── Vista*.java           # Pantallas de libros, usuarios, préstamos y reportes
+├── service/                  # Capa de lógica de negocio (casos de uso)
+│   ├── LibroService.java
+│   ├── UsuarioService.java
+│   ├── PrestamoService.java
+│   ├── ReporteService.java
+│   ├── Validaciones.java
+│   └── GeneradorIds.java
+├── model/                    # Dominio: entidades con sus propias reglas
+│   ├── Libro.java, Usuario.java, Prestamo.java, ReporteBiblioteca.java
+│   └── Identificable.java
+├── repository/               # Acceso a datos
+│   ├── Repositorio.java      # Interfaz genérica
+│   ├── LibroRepository.java, UsuarioRepository.java, PrestamoRepository.java
+│   └── impl/                 # Implementaciones en memoria
+│       └── RepositorioEnMemoria.java (base común)
+└── exceptions/               # Excepciones de negocio con base común
+    └── BibliotecaException.java y subclases
+```
 
+Dependencias entre capas: `ui → service → repository → model`. Ninguna capa inferior conoce a una superior.
 
-## 🤝 Contribuciones
+## 🛠️ Historial de la reingeniería
 
-Las contribuciones son bienvenidas. Para contribuir:
+| Fase | Cambio |
+|---|---|
+| 1 | Limpieza del `pom.xml` (dependencias duplicadas, versión de Java unificada, UTF-8) y `.gitignore` |
+| 2 | Reestructuración en capas: excepciones, modelo con comportamiento, repositorio genérico, servicios separados y menú desacoplado. Corrección de la opción 8 |
+| 3 | Pruebas reorganizadas por clase y ampliadas de 21 a 31, incluidas pruebas del menú |
+| 4 | Documentación actualizada |
 
-1. Fork del repositorio
-2. Crea una rama para tu característica (`git checkout -b feature/nueva-caracteristica`)
-3. Haz commit de tus cambios (`git commit -m 'Añadir nueva característica'`)
-4. Haz push a la rama (`git push origin feature/nueva-caracteristica`)
-5. Abre un Pull Request
+El estado anterior a la reingeniería está marcado con la etiqueta `antes-reingenieria`.
 
-## ✒️ Autor
+## 🤝 Equipo
 
-- **Rafael Junior Gutierrez Bernal** - [RafaelJuniorGutierrezBernal](https://github.com/RafaelJuniorGutierrezBernal)
+- Rafael Junior Gutierrez Bernal — [RafaelJuniorGutierrezBernal](https://github.com/RafaelJuniorGutierrezBernal)
+- Alejandro Mora Alvarez
+- Kevin Leonardo Maldonado Bustos
 
-
-## 📞 Contacto
-+57 3245478509
-rafas8921@gmail.com
-
-Si tienes preguntas o sugerencias sobre el proyecto, no dudes en abrir un issue o contactarme directamente.
-
----
-
-Desarrollado con ❤️ por Rafael Junior Gutierrez Bernal
+Proyecto académico — Corporación Universitaria Iberoamericana, Ingeniería de Software.
