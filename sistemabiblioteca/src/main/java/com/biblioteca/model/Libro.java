@@ -1,9 +1,16 @@
 package com.biblioteca.model;
 
-public class Libro {
-    private String id;
-    private String titulo;
-    private String autor;
+import com.biblioteca.exceptions.LibroNoPrestadoException;
+import com.biblioteca.exceptions.LibroYaPrestadoException;
+
+/**
+ * Libro del catálogo. El propio libro controla sus cambios de estado,
+ * así ninguna otra clase puede dejarlo en un estado inconsistente.
+ */
+public class Libro implements Identificable {
+    private final String id;
+    private final String titulo;
+    private final String autor;
     private boolean prestado;
 
     public Libro(String id, String titulo, String autor) {
@@ -13,46 +20,51 @@ public class Libro {
         this.prestado = false;
     }
 
-    // Getters y setters
-    public String getId() {
-        return id;
+    /** Marca el libro como prestado; falla si ya lo estaba. */
+    public void marcarComoPrestado() {
+        if (prestado) {
+            throw new LibroYaPrestadoException("El libro \"" + titulo + "\" ya está prestado.");
+        }
+        prestado = true;
     }
 
-    public void setId(String id) {
-        this.id = id;
+    /** Marca el libro como disponible; falla si no estaba prestado. */
+    public void marcarComoDisponible() {
+        if (!prestado) {
+            throw new LibroNoPrestadoException("El libro \"" + titulo + "\" no está prestado.");
+        }
+        prestado = false;
+    }
+
+    /** Indica si el título o el autor contienen el texto, sin distinguir mayúsculas. */
+    public boolean coincideCon(String textoEnMinusculas) {
+        return titulo.toLowerCase().contains(textoEnMinusculas)
+                || autor.toLowerCase().contains(textoEnMinusculas);
+    }
+
+    @Override
+    public String getId() {
+        return id;
     }
 
     public String getTitulo() {
         return titulo;
     }
 
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
-    }
-
     public String getAutor() {
         return autor;
-    }
-
-    public void setAutor(String autor) {
-        this.autor = autor;
     }
 
     public boolean isPrestado() {
         return prestado;
     }
 
-    public void setPrestado(boolean prestado) {
-        this.prestado = prestado;
+    public String getEstado() {
+        return prestado ? "Prestado" : "Disponible";
     }
 
     @Override
     public String toString() {
-        return "Libro{" +
-                "id='" + id + '\'' +
-                ", titulo='" + titulo + '\'' +
-                ", autor='" + autor + '\'' +
-                ", prestado=" + prestado +
-                '}';
+        return titulo + " | " + autor + " | " + getEstado() + " | ID: " + id;
     }
 }

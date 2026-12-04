@@ -1,36 +1,28 @@
 package com.biblioteca.model;
 
-public class Usuario {
-    private String id;
-    private String nombre;
+/**
+ * Usuario registrado en la biblioteca.
+ */
+public class Usuario implements Identificable {
+    private final String id;
+    private final String nombre;
 
     public Usuario(String id, String nombre) {
         this.id = id;
         this.nombre = nombre;
     }
 
-    // Getters y setters
+    @Override
     public String getId() {
         return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
     }
 
     public String getNombre() {
         return nombre;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
     @Override
     public String toString() {
-        return "Usuario{" +
-                "id='" + id + '\'' +
-                ", nombre='" + nombre + '\'' +
-                '}';
+        return nombre + " | ID: " + id;
     }
 }

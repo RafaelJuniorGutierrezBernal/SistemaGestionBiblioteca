@@ -2,12 +2,16 @@ package com.biblioteca.model;
 
 import java.time.LocalDate;
 
-public class Prestamo {
-    private String id;
-    private String idLibro;
-    private String idUsuario;
-    private LocalDate fechaPrestamo;
-    // HU-01: fecha en que se devolvió el libro (null mientras el préstamo esté activo)
+import com.biblioteca.exceptions.LibroNoPrestadoException;
+
+/**
+ * Préstamo de un libro a un usuario. Está activo mientras no tenga fecha de devolución.
+ */
+public class Prestamo implements Identificable {
+    private final String id;
+    private final String idLibro;
+    private final String idUsuario;
+    private final LocalDate fechaPrestamo;
     private LocalDate fechaDevolucion;
 
     public Prestamo(String id, String idLibro, String idUsuario, LocalDate fechaPrestamo) {
@@ -17,45 +21,12 @@ public class Prestamo {
         this.fechaPrestamo = fechaPrestamo;
     }
 
-    // Getters y setters
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getIdLibro() {
-        return idLibro;
-    }
-
-    public void setIdLibro(String idLibro) {
-        this.idLibro = idLibro;
-    }
-
-    public String getIdUsuario() {
-        return idUsuario;
-    }
-
-    public void setIdUsuario(String idUsuario) {
-        this.idUsuario = idUsuario;
-    }
-
-    public LocalDate getFechaPrestamo() {
-        return fechaPrestamo;
-    }
-
-    public void setFechaPrestamo(LocalDate fechaPrestamo) {
-        this.fechaPrestamo = fechaPrestamo;
-    }
-
-    public LocalDate getFechaDevolucion() {
-        return fechaDevolucion;
-    }
-
-    public void setFechaDevolucion(LocalDate fechaDevolucion) {
-        this.fechaDevolucion = fechaDevolucion;
+    /** Cierra el préstamo; falla si ya había sido devuelto. */
+    public void registrarDevolucion(LocalDate fecha) {
+        if (!isActivo()) {
+            throw new LibroNoPrestadoException("El préstamo " + id + " ya fue devuelto.");
+        }
+        this.fechaDevolucion = fecha;
     }
 
     public boolean isActivo() {
@@ -63,13 +34,29 @@ public class Prestamo {
     }
 
     @Override
+    public String getId() {
+        return id;
+    }
+
+    public String getIdLibro() {
+        return idLibro;
+    }
+
+    public String getIdUsuario() {
+        return idUsuario;
+    }
+
+    public LocalDate getFechaPrestamo() {
+        return fechaPrestamo;
+    }
+
+    public LocalDate getFechaDevolucion() {
+        return fechaDevolucion;
+    }
+
+    @Override
     public String toString() {
-        return "Prestamo{" +
-                "id='" + id + '\'' +
-                ", idLibro='" + idLibro + '\'' +
-                ", idUsuario='" + idUsuario + '\'' +
-                ", fechaPrestamo=" + fechaPrestamo +
-                ", fechaDevolucion=" + (fechaDevolucion == null ? "pendiente" : fechaDevolucion) +
-                "}";
+        return "Préstamo " + id + " | prestado el " + fechaPrestamo
+                + " | devuelto: " + (isActivo() ? "pendiente" : fechaDevolucion);
     }
 }
