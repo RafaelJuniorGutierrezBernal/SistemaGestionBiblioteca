@@ -1,0 +1,10 @@
+# Archivos generados por Maven
+target/
+*.class
+
+# IDEs
+.idea/
+*.iml
+.settings/
+.project
+.classpath
